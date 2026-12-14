@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'labs/**'
       - 'content/**'
       - 'layouts/**'
       - 'static/**'
@@ -26,9 +27,12 @@ concurrency:
 jobs:
   verify:
     name: Build and verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d632683dd7b4114ad314bca15554477dd762a938
+
+      - name: Run inference laboratory tests
+        run: python3 -m unittest discover -s labs/inference/001 -p 'inference_scheduling_lab.py' -v
 
       - name: Require front matter
         shell: bash
