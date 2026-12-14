@@ -3,6 +3,9 @@ title: "Inference scheduling lab 001: when batching leaves capacity idle"
 description: "Reproduce fixed and continuous decode batching with a deterministic Python model."
 date: 2026-12-14
 draft: false
+cover_image: "/images/inference-scheduling-001.svg"
+cover_alt: "Fixed batching leaves a slot idle while continuous batching reuses it"
+cover_credit: "Systems Engineering Laboratory illustration"
 tags: ["Inference", "Scheduling", "Systems engineering"]
 ---
 
@@ -45,6 +48,10 @@ Change A to 32 tokens and predict C's completion under each policy before runnin
 ## Limits
 
 The fixture omits prefill, KV cache capacity, cancellation, variable iteration costs, hardware bandwidth and scheduling overhead. It cannot establish real GPU speedup, production readiness or superiority of a particular inference engine. The next experiment should model finite cache capacity and verify admission invariants.
+
+## Study routine
+
+Predict the result before executing the fixture. Compare the output with the prediction, change one workload variable, and record any disagreement. Read the iteration-level scheduling discussion in Orca to compare the simplified model with a real serving design. PagedAttention is a follow-on resource for cache allocation; this fixture does not implement it.
 
 ## Further reading
 
